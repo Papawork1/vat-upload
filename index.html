@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>VAT Upload</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>VAT Upload</h1>
+  <button id="openSettings" class="quiet" type="button">Settings</button>
+</header>
+<main>
+  <section id="settings" hidden>
+    <h2>Connect to GitHub</h2>
+    <p>Needed once on each device. The key is kept only in this browser.</p>
+    <form id="settingsForm">
+      <label>Private repo <input id="repo" placeholder="username/vat-registers" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+      <label>Access key <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required></label>
+      <div class="row"><button type="submit">Connect</button><button id="forget" type="button" class="quiet">Remove from this device</button></div>
+      <p id="settingsMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section>
+      <h2>New register</h2>
+      <form id="uploadForm">
+        <label>Register name <input id="name" maxlength="80" placeholder="Shop name 2082-83" required></label>
+        <fieldset>
+          <legend>Type</legend>
+          <label class="choice"><input type="radio" name="kind" value="sales" checked> Sales <span lang="ne">बिक्री</span></label>
+          <label class="choice"><input type="radio" name="kind" value="purchase"> Purchase <span lang="ne">खरिद</span></label>
+        </fieldset>
+        <div class="row">
+          <button id="pick" type="button">Add photos</button>
+          <button id="snap" type="button" class="quiet">Take photo</button>
+          <input id="files" type="file" accept="image/jpeg,image/png" multiple hidden>
+          <input id="camera" type="file" accept="image/jpeg,image/png" capture="environment" hidden>
+        </div>
+        <ol id="photos"></ol>
+        <label>Notes for Claude (optional) <textarea id="notes" rows="2" maxlength="1000" placeholder="1063 invoices, page 12 is missing"></textarea></label>
+        <button id="send" type="submit" disabled>Send photos</button>
+        <progress id="bar" hidden></progress>
+        <p id="msg" class="msg" role="status"></p>
+      </form>
+    </section>
+    <section>
+      <div class="head"><h2>Sent registers</h2><button id="refresh" class="quiet" type="button">Refresh</button></div>
+      <ul id="batches"></ul>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
